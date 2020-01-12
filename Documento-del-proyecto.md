@@ -30,6 +30,12 @@ trabajo. En muchos los casos esto no suele ser así y el documento suele dar por
 
 El documento del proyecto tendrá (al menos) que sintetizar los siguientes apartados:
 
+## Índice
+
+1. 
+
+2.
+
 ## Resumen ejecutivo (800 palabras aproximadamente)
 Desde el equipo de cabina (booth) decidimos desde un principio desarrollar diferentes versiones de la cabina previamente desarrollada por la empresa Wadobo. Para esto decidimos realizar dos nuevas implementaciones de la misma, una usando el framework de desarrollo de aplicaciones web Angular y otra en forma de bot de Telegram.
 
