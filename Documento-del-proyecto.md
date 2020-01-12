@@ -33,11 +33,11 @@ Se ha generado un bot de Telegram usando el lenguaje Python que permite realizar
 
 | Miembro del equipo                                                             | Horas | Commits | LoC   | Test | Issues | Incremento                                                                                                 |
 | ------------------------------------------------------------------------------ | ----- | ------- | ----- | ---- | ------ | ---------------------------------------------------------------------------------------------------------- |
-| [Bueno Menéndez, Rubén](https://github.com/rubbuemen)                          | 75    | 42      | YY    | 9    | II     | Descripción breve                                                                                          |
-| [de los Reyes García, José Manuel](https://github.com/JMdelosReyes)            | 80    | 31      | 15644 | 10   | 16     | Desarrollo de la aplicación en Angular (desarrollo, testing y despliegue)                                  |
+| [Bueno Menéndez, Rubén](https://github.com/rubbuemen)                          | 75    | 42      | 1734 | 9    | 17     | Desarrollo de la aplicación en Angular (desarrollo, testing y despliegue) e integración de otros módulos                                                                                         
+| [de los Reyes García, José Manuel](https://github.com/JMdelosReyes)            | 80    | 31      | 15644 | 10   | 16     | Desarrollo de la aplicación en Angular (desarrollo, testing y despliegue) e integración de otros módulos                                 
 | [Martínez Andrades, Christian](https://github.com/Christian-martinez-andrades) | 75    | 32      | 857   | 6    | 12     | Desarrollo de la aplicación en Angular (desarrollo, testing) y Telegram (desarrollo, testing y despliegue) |
 | [Mohamed Pérez, Abdelha](https://github.com/AbdelahMP)                         | 70    | 16      | 496   | 9    | 13     | Desarrollo de la aplicación en Angular (desarrollo, testing) y Telegram (desarrollo y testing)             |
-| **TOTAL**                                                                      | 300   | tXX     | tYY   | 34   | tII    | Descripción breve                                                                                          |
+| **TOTAL**                                                                      | 300   | 121     | 18731   | 34   | 58    | Descripción breve                                                                                          |
 
 En la tabla puede verse la siguiente información sobre la contribución de cada miembro del equipo al proyecto: 
   * Commits: Commits hechos por cada miembro.
