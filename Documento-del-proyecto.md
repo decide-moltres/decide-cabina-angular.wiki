@@ -37,7 +37,7 @@ Debido a que el objetivo era desarrollar dos aplicaciones totalmente independien
 
 #### Aplicación Angular
 
-Se accede a través de la url de la aplicación desplegada en Heroku, en lugar de la anterior url usada en la versión de Django de Decide.
+Se accede a través de la url de la aplicación desplegada en Heroku, en lugar de la anterior url usada en la versión de Django de Decide. La aplicación ahora sirve páginas dinámicas en lugar de las páginas estáticas devueltas por Django. Además de esto, los usuarios autenticados en el sistema, pueden ver las votaciones en las que está censados, no teniendo que cambiar de votación de la forma antigua (cambiando la url). Además, en las votaciones de tipo "Senate" se permite la respuesta múltiple.
 
 #### Bot de Telegram
 
@@ -64,8 +64,8 @@ La tabla contiene la información de cada miembro del proyecto y el total de la 
 
 Desde el principio tomamos la decisión de integrarnos con todos los equipos posibles de decide-moltres que nos permitiera nuestro subsistema. En este caso, al tener el subsistema Cabina, nos hemos integrado con los subsistemas Votación y Autenticación.
 
-* [Autenticación](https://github.com/nombredeusuariodegithub): Implementación de los métodos de autenticación implementados por el equipo de autenticación en la cabina de Angular. 
-* [Votación](https://github.com/nombredeusuariodegithub): Uso de las apis generadas por el equipo de votación y uso de su nuevo modelo y tipos de votación.
+* [Autenticación](https://github.com/decide-moltres/decide-Auth): Implementación de los métodos de autenticación implementados por el equipo de autenticación en la cabina de Angular. 
+* [Votación](https://github.com/decide-moltres/decide-votacion): Uso de las apis generadas por el equipo de votación y uso de su nuevo modelo y tipos de votación.
 
 ### Descripción del sistema (1.500 palabras aproximadamente)
 se explicará el sistema desarrollado desde un punto de vista funcional y arquitectónico. Se hará una descripción tanto funcional como técnica de sus componentes y su relación con el resto de subsistemas. Habrá una sección que enumere explícitamente cuáles son los cambios que se han desarrollado para el proyecto. 
