@@ -774,9 +774,12 @@ Se explicarán los procesos, técnicas y herramientas para la gestión de las li
 * Proceso definido para las entregas
 * Política de nombrado e identificación de los entregables
 
-### Ejercicio de propuesta de cambio
-se presentará un ejercicio con una propuesta concreta de cambio en la que a partir de un cambio que se requiera, se expliquen paso por paso (incluyendo comandos y uso de herramientas) lo que hay que hacer para realizar dicho cambio. Debe ser un ejercicio ilustrativo de todo el proceso de evolución y gestión de la configuración del proyecto. 
-
 ### Conclusiones y trabajo futuro
-se enunciarán algunas conclusiones y se presentará un apartado sobre las mejoras que se proponen para el futuro (curso siguiente) y que no han sido desarrolladas en el sistema que se entrega
+Tras finalizar el proyecto podemos decir que ha costado mucho llevar el proyecto en conjunto con otros grupos debido a que: 
+- Nos ha faltado organizarnos de una manera más eficiente en lo que respecta a asignar plazos de entregas.
+- También ha influido al principio el desconocimiento del funcionamiento de decide y el uso tanto de nuevas tecnologías como herramientas.
+- Por otro lado, es cierto que como grupo nos relajamos respecto a la entrega final de manera que hubo que realizar una carga mayor de trabajo a posteriori.
+- Un punto bueno a destacar ha sido la forma de trabajar en GitHub, siguiendo una buena estrategia.
+- Otro punto bueno a destacar ha sido poder comunicarnos de manera fácil con el resto de subsistemas para le integración.
 
+Como conclusión, se ha requerido dedicar gran parte de tiempo para comprender, implementar, probar e integrarse con el resto de subsistemas.
