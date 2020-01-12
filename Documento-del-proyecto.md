@@ -336,9 +336,164 @@ Por último, se pone un ejemplo del protocolo de actuación llevado a cabo para 
 3. Se pasa dicha "issue" a revisión para que el resto de componentes del equipo de Cabina puedan comprobar su correcta implementación y cuando está revisado, se cierra y se mueve a "Hecho".
 4. Tras realizar la incorporación y revisión de un número determinado de issues, se realiza un "merge" a la rama principal "master". Tras esto se realizará la toda la integración continua de pruebas en Travis y el despliegue en Heroku.
 
+### Entorno de desarrollo
 
-### Entorno de desarrollo (800 palabras aproximadamente)
-debe explicar cuál es el entorno de desarrollo que ha usado, cuáles son las versiones usadas y qué pasos hay que seguir para instalar tanto su sistema como los subsistemas relacionados para hacer funcionar el sistema al completo. Si se han usado distintos entornos de desarrollo por parte de distintos miembros del grupo, también debe referenciarlo aquí. 
+En nuestro caso, hemos de distinguir entre distintos entornos de desarrollo. En primer lugar, hablemos del entorno de desarrollo en común con toda la organización Moltres.
+
+#### Entorno común en Django
+
+En dicho entorno se ha ido integrando cada subsistema de Moltres, añadiendo nuevas funcionalidades (principalmente ellos los que más, ya que Cabina se ha centrado en otro entorno de desarrollo).
+Para el correcto funcionamiento de este proyecto bajo Windows, es recomendable tener instalado un entorno virtual. Por ello, necesitamos Python, que será el lenguaje de programación principal. Podemos crear el entorno virtual de la siguiente manera desde un CMD de Windows:
+
+	python3 -m venv yourvirtualenvironmentname
+	
+Con esto tendremos un entorno virtual creado. Podemos activar dicho entorno situándonos dentro de este y escribiendo lo siguiente:
+
+	source bin/activate
+	
+Con el entorno virtual activado, a continuación, podemos instalar los requisitos necesarios para que funcione el proyecto. Nos iremos al directorio donde se encuentra el archivo "requeriments.txt" y ejecutamos lo siguiente:
+
+	pip install -r requirements.txt
+	
+Todos los requisitos necesarios para que funcione el proyecto son los siguientes:
+
+- Django==2.0
+- django-heroku
+- gunicorn
+- xlwt
+- pycryptodome==3.6.6
+- djangorestframework==3.7.7
+- django-cors-headers==2.1.0
+- requests==2.18.4
+- django-filter==1.1.0
+- psycopg2==2.7.4
+- django-rest-swagger==2.2.0
+- coverage==4.5.2
+- django-nose==1.4.6
+- jsonnet==0.12.1
+- social-auth-app-django
+- django-telegram-login
+
+Tras la instalación de estos requisitos, será necesario tener una base de datos en local, con las credenciales definidas en el fichero local_settings.py. Podemos crear dicha base de datos con sus credenciales de la siguiente manera:
+
+    sudo su - postgres
+    psql -c "create user decide with password 'decide'"
+    psql -c "create database decide owner decide"
+    psql -c "ALTER ROLE decide CREATEDB"
+    psql -c "ALTER USER decide CREATEDB"
+    exit
+
+Con esto tendremos lista nuestra base de datos. a estaría la base de datos. Ahora será necesario crear un usuario para decide, podemos hacerlo situándonos en donde se encuentra manage.py y ejecutando lo siguiente:
+
+    python3 ./manage.py createsuperuser
+
+
+Finalmente sólo nos quedaría realizar las migraciones necesarias. Para ello, ejecutamos los siguientes comandos:
+
+	python3 ./manage.py makemigrations
+	python3 ./manage.py migrate
+
+Con esto tenemos ya todos los requisitos necesarios para que funcione. Tan sólo queda lanzar la aplicación usando el siguiente comando:
+
+	 python3 ./manage.py runserver
+	 
+Esta aplicación será necesaria tenerla en marcha para mantener la comunicación en local con el entorno desarrollado en Angular y el bot de telegram.
+
+A continuación se detalla sobre el entorno en Angular.
+
+#### Entorno en Angular
+
+Dicho entorno es específico de Cabina y basicamente nos centramos en una aplicación donde se pueda autenticar, visualizar los votos posibles para el usuario autenticado y poder votar, de manera que se realiza la comunicación correctamente con el despliegue del entorno en Django.
+
+Para el funcionamiento de este módulo es necesario tener instalado [Node.js](https://nodejs.org/es/), descargadolo manualmente, y Angular ejecutando el siguiente comando:
+
+	npm install angular
+
+Además, hace falta el cliente de comandos de Angular, ejecutando el siguiente comando:
+
+	npm i @angular/cli
+	
+Este entorno se ha creado desde el principio en Angular generando los componentes y servicios de manera que está moduladizado.
+Los componentes se han generado usando la siguiente instrucción:
+
+	ng generate component nombre_del_componente
+	
+Esto genera un módulo del componente que incluye un fichero en TypeScript donde se desarrollará toda la lógica de este, un archivo TypeScript donde se realizarán los tests de dicho módulo, un archivo html que será la vista y un archivo css para incluir estilos.
+
+Si queremos crear un servicio, creando previamente una carpeta "services", ejecutamos el siguiente comando:
+
+	ng generate service services/nombre_del_servicio
+	
+En los servicios generados, se realizará el manejo de datos y su lógica trabajando con los modelos creados.
+
+Para tener los últimos módulos necesarios en la aplicación, será necesario ejecutar el siguiente comando:
+
+	npm install -g
+
+Todos los módulos quedarán instalados en la carpeta "node_modules".
+
+Si queremos probar los tests unitarios realizados en el proyecto, ejecutaremos el siguiente comando:
+
+	ng test
+	
+Para dichos tests unitarios, se usa [Karma](https://karma-runner.github.io/latest/index.html).
+	
+Si queremos probar los tests punto a punto (de vistas) realizados, ejecutaremos el siguiente comando:
+
+	ng e2e
+	
+Para dichos tests punto a punto, se usa [Protactor](http://www.protractortest.org/#/).
+
+Si queremos lanzar la aplicación, tan solo tenemos que ejecutar el siguiente comando:
+
+	ng serve
+	
+Con esto tendremos el despliegue realizado en http://localhost:4200/
+	
+#### Entorno para el bot de Telegram
+
+Dicho entorno es específico de Cabina y basicamente nos centramos en una aplicación donde a través de Telegram podamos autenticarnos, visualizar los votos posibles para el usuario autenticado y poder votar, de manera que se realiza la comunicación correctamente con el despliegue del entorno en Django.
+
+Para el correcto funcionamiento de este proyecto bajo Windows, es recomendable tener instalado otro entorno virtual. Por ello, necesitamos Python, que será el lenguaje de programación principal. Podemos crear el entorno virtual de la siguiente manera desde un CMD de Windows:
+
+	python3 -m venv yourvirtualenvironmentname
+	
+Con esto tendremos un entorno virtual creado. Podemos activar dicho entorno situándonos dentro de este y escribiendo lo siguiente:
+
+	source bin/activate
+	
+Con el entorno virtual activado, a continuación, podemos instalar los requisitos necesarios para que funcione el proyecto. Nos iremos al directorio donde se encuentra el archivo "requeriments.txt" y ejecutamos lo siguiente:
+
+	pip install -r requirements.txt
+	
+Todos los requisitos necesarios para que funcione el proyecto son los siguientes:
+
+- telegram == 0.0.1
+- python-telegram-bot
+- requests
+
+Necesitaremos dejar configurado el archivo "config.py" de la siguiente manera:
+
+	API_DECIDE = 'http://localhost:8000/'
+
+	BOT_TOKEN = "983949962:AAEXR0cg1bJ6ixBob-WXanYMKwrSl27HBtY"
+
+	WEBHOOK = False
+	IP = '0.0.0.0'
+	PORT = '8443'
+	BOT_URL = 'https://api.telegram.org/bot1061457099:AAEGl9QPI9tZtokcj_WOXk1J20sI_EIOgYk'
+	HEROKU_APP_NAME = 'decide-cabina-telegram'
+
+Con esto tenemos ya todos los requisitos necesarios para que funcione. Tan sólo queda lanzar la aplicación usando el siguiente comando:
+
+	 python3 ./main.py runserver
+	 
+A continuación nos vamos a Telegram y buscamos el usuario *@pruebaEGC_BOT*. Presionamos sobre INICIAR para comenzar. Tras esto, nos autenticamos con el formato indicado. Finalmente podremos votar.
+
+
+#### Entorno de desarrollo utilizado
+
+Para trabajar de manera cómoda utilizando una consola de comandos, todos los miembros del equipo hemos decidido usar *Visual Studio Code*, ya que proporcionaba grandes facilidades para el desarrollo.
 
 ### Gestión de incidencias
 El proceso de gestión de incidencias (issues) que hemos seguido en nuestro subsistema (cabina) puede diferenciarse en tipos, gestión de incidencias internas y gestión de incidencias externas. En cualquier caso, estas incidencias son gestionadas mediante las issues de GitHub.
