@@ -57,11 +57,11 @@ Se ha generado un bot de Telegram usando el lenguaje Python que permite realizar
 
 | Miembro del equipo                                                             | Horas | Commits | LoC   | Test | Issues | Incremento                             |
 | ------------------------------------------------------------------------------ | ----- | ------- | ----- | ---- | ------ | -------------------------------------- |
-| [Bueno Menéndez, Rubén](https://github.com/rubbuemen)                          | 75    | 42      | YY    | ZZ   | II     | Descripción breve                      |
+| [Bueno Menéndez, Rubén](https://github.com/rubbuemen)                          | 75    | 42      | YY    | 9   | II     | Descripción breve                      |
 | [de los Reyes García, José Manuel](https://github.com/JMdelosReyes)            | 80    | 31      | 15644 | 10   | 16     | Desarrollo de la aplicación en Angular |
-| [Martínez Andrades, Christian](https://github.com/Christian-martinez-andrades) | 75    | 31      | YY    | ZZ   | II     | Descripción breve                      |
-| [Mohamed Pérez, Abdelha](https://github.com/AbdelahMP)                         | 70    | 16      | YY    | ZZ   | II     | Descripción breve                      |
-| **TOTAL**                                                                      | tHH   | tXX     | tYY   | tZZ  | tII    | Descripción breve                      |
+| [Martínez Andrades, Christian](https://github.com/Christian-martinez-andrades) | 75    | 31      |  857  | 6   | 12     | Descripción breve                      |
+| [Mohamed Pérez, Abdelha](https://github.com/AbdelahMP)                         | 70    | 16      | YY    | 9   | II     | Descripción breve                      |
+| **TOTAL**                                                                      | tHH   | tXX     | tYY   | 34  | tII    | Descripción breve                      |
 
 En la tabla puede verse la siguiente información sobre la contribución de cada miembro del equipo al proyecto: 
   * Commits: Commits hechos por cada miembro.
