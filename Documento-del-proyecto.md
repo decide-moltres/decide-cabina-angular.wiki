@@ -78,8 +78,225 @@ Desde el principio tomamos la decisión de integrarnos con todos los equipos pos
 * [Votación](https://github.com/decide-moltres/decide-votacion): Uso de las apis generadas por el equipo de votación y uso de su nuevo modelo y tipos de votación. El equipo de votación ha ido modificando los modelos de votación y las apis disponibles en su módulo de Django, mientras que nosotros hemos ido modificando en la aplicación Angular teniendo en cuenta dichos cambios (nuevos atributos en los modelos, nuevos tipos de votación, etc.).
 
 
-### Descripción del sistema (1.500 palabras aproximadamente)
-se explicará el sistema desarrollado desde un punto de vista funcional y arquitectónico. Se hará una descripción tanto funcional como técnica de sus componentes y su relación con el resto de subsistemas. Habrá una sección que enumere explícitamente cuáles son los cambios que se han desarrollado para el proyecto. 
+### Descripción del sistema 
+En este apartado explicará el sistema desarrollado desde un punto de vista funcional y arquitectónico. Decide-Cabina-Moltres cuenta con dos proyectos, uno desarrollado en Angular y otro en Python.  Estos proyectos están fuera del proyecto en Django de Decide dado que la funcionalidad esencial de nuestro sistema es aportar una interfaz de votación al usuario diferente a la ya existente en el proyecto Decide original.
+#### Decide-Cabina-Angular
+Primero se detallará todo lo correspondiente con respecto al proyecto de Angular. Este proyecto se comunica mediante llamadas HTTP a la API de Decide, la cual tiene los métodos necesarios para la realización de una votación completa. Para la realización de funcionalidades en angular es necesaria la creación de modelos, componentes y servicios en TypeScript. 
+Los modelos solo contarán con su constructor y los métodos extra necesarios. En nuestro caso, solo ElGamal posee métodos extra. 
+Para poner un ejemplo de modelo se mostrará option.model.ts:
+```
+export class Option {
+  constructor(
+    public numb: number,
+    public option: string,
+    public selected: boolean) { }
+}
+```
+
+Una componente cuenta con:
+- ```<component-name>.component.css```: archivo css de la componente (estilos).  Al usar Bootstrap estos archivos no se han usado dado que van implícitos en el html. 
+- ```<component-name>.component.html```: html (parte visual) de la componente
+Como ejemplo de este tipo de archivo se mostrará el header.component.html dado que no contiene demasiado Bootstrap por lo que es más legible y a su vez contiene elementos propios de Angular como *ngIf:
+```
+<nav class="navbar navbar-expand-sm navbar-dark bg-dark">
+  <a class="navbar-brand" routerLink="">Decide Moltres Cabina</a>
+  <button class="navbar-toggler" (click)="isShown = !isShown" type="button" data-toggle="collapse" data-target="#smallNav">
+    <span class="navbar-toggler-icon"></span>
+  </button>
+
+  <div class="collapse navbar-collapse" [ngClass]="{ 'show': isShown }" id="smallNav">
+    <ul class="navbar-nav">
+      <li class="nav-item" *ngIf="isLogged"><a class="nav-link" (click)="isShown = false" routerLink="votings">Votings</a></li>
+    </ul>
+    <ul class="navbar-nav ml-auto">
+      <li class="nav-item" *ngIf="!isLogged"><a class="nav-link" (click)="isShown = false" routerLink="login">Login</a></li>
+      <li class="nav-item" *ngIf="isLogged"><a class="nav-link" href="#" (click)="onLogout($event)">Logout</a></li>
+    </ul>
+  </div>
+</nav>
+```
+- ```<component-name>.component.spect.ts```: corresponde al test de la componente. 
+Se mostrará como ejemplo el header.component.spect.ts pero solo la parte del “it”, que es donde quedan definidos realmente los test, dado que el resto es configuración:
+```
+  it('should create', () => {
+    expect(component).toBeTruthy();
+  });
+
+  it('should have', () => {
+    const navbarBrand = element.querySelector('.navbar-brand');
+    const loginName = element.querySelector('.nav-item');
+    expect(navbarBrand.textContent).toContain('Decide Moltres Cabina');
+    expect(loginName.textContent).toContain('Login');
+  });
+```
+- ```<component-name>.component.ts```: archivo TypeScript de la componente
+Como ejemplo se mostrará el ```header.component.ts```. 
+```
+@Component({
+  selector: 'app-header',
+  templateUrl: './header.component.html',
+  styleUrls: ['./header.component.css']
+})
+export class HeaderComponent implements OnInit {
+
+  isLogged: boolean;
+  isShown = false;
+
+  constructor(private authService: AuthenticationService, private router: Router) { }
+
+  ngOnInit() {
+    this.authService.statusChanged.subscribe(res => {
+      this.isLogged = res;
+    });
+  }
+
+  onLogout(event: Event) {
+    event.preventDefault();
+    this.authService.logout().subscribe(res => {
+      this.authService.removeToken();
+      this.authService.changeLoggedStatus(false);
+      this.router.navigate(['']);
+      this.isShown = false;
+    }, error => {
+      console.log(error);
+    });
+  }
+}
+```
+Las funciones ```“on. . . “``` son las que definen el comportamiento de la aplicación funcionando como controladores ante las peticiones que provienen de la vista. 
+
+Un servicio cuenta con:
+- ```<service-name>.service.ts```: archivo TypeScript del servicio. 
+Como ejemplo se mostrará la llamada del login del servicio ```login.service.ts```:
+```
+@Injectable({
+  providedIn: 'root'
+})
+export class AuthenticationService {
+
+  isLogged: boolean;
+  statusChanged = new EventEmitter<boolean>();
+
+  constructor(private http: HttpClient) { }
+
+  login(username: string, password: string) {
+    if (username !== '' && password !== '') {
+      return this.http.post(`${environment.apiUrl}authentication/login/`, {
+        username,
+        password,
+      });
+    }
+  }
+```
+- ```<service-name>.service.spect.ts```: corresponde al test del servicio
+  
+Este test no varía con respecto al de las componentes. 
+
+Nota: (para más información consultar [angular info](https://angular.io/docs).
+
+La funcionalidad completa del proyecto abarca los siguientes pasos:
+- Realizar un Login en la plataforma mediante el usuario y contraseña. Además, se realizó la integración con el subsistema de autentificación de manera que es posible realizar el login mediante Facebook, Google, Github, Reddit y Spotify.  Para realizar esta funcionalidad fue necesaria la creación de una componente Login junto con un servicio de autentificación que contiene las llamadas necesarias a la API Decide.
+- Una vez logeado es posible visualizar todas las votaciones en las que el usuario está censado. La consulta necesaria junto con los métodos y su endpoint en la API Decide no estaban implementadas por lo que fue necesario una integración con el subsistema de votación para que nos habilitasen estas necesidades y poder obtener las votaciones con la restricción de que pertenezcan al usuario loggeado. Por otro lado, tras obtener la visualización de las votaciones será posible seleccionar una de ellas para proceder a la votación de esta. 
+- Al ser seleccionado una votación podremos ver la pregunta de la votación junto con las opciones. Para esta funcionalidad fue necesario realizar cambios para así integrarnos con el subsistema de votación en la posibilidad de realizar selección múltiple dependiendo del tipo de votación.
+- Por último, se podrá enviar la opción seleccionada.  Esta opción/es será encriptada de la misma manera que el decide de Django.  Para realizar esta encriptación fue necesario traducir el código de las entidades y métodos usados en el Django Decide y realizar el cambio a String de uno de los parámetros de encriptación dado que Angular no recogía el número obtenido por ser demasiado grande y lo representaba con potencias de 10.  Esto suponía que el encriptado no se realizase correctamente y al parar la votación y realizar el recuento no se realizase correctamente.  Tras consultar con los otros subsistemas si este cambio resultaba perjudicial en sus respectivas tareas y verificar que no les influían se estableció el cambio anteriormente mencionado como la solución al problema supuesto en la encriptación. 
+  
+Para finalizar la explicación del proyecto en Angular hay que mencionar el uso de un header para facilitar la transición en la página y un footer informativo. Además, cuenta con una página Home donde se resume que se puede hacer en la página y explica también de manera resumida qué es decide y angular, añadiendo un botón que redireccionará al repositorio Decide de Wadobo y a la página oficial de Angular respectivamente. Por otro lado, se ha usado Bootstrap para la mejora de la estética de la página y así mejorar la experiencia del usuario al usar este proyecto para realizar las votaciones en Decide. 
+
+#### Decide-Cabina-Telegram
+La funcionalidad de este proyecto consiste en crear un Bot interactivo de telegram que nos guíe paso a paso para realizar una votación en Decide. 
+
+Para ello, se consultaron diversos tutoriales de creación de bots y de cómo realizar su integración con Heroku ([telegram-heroku]( https://medium.com/python4you/creating-telegram-bot-and-deploying-it-on-heroku-471de1d96554 ), [webhook]( https://planetachatbot.com/telegram-bot-webhook-heroku-fa53c5d72081) , [telegram-conversación](https://github.com/python-telegram-bot/python-telegram-bot/tree/master/examples)).
+
+Tras pensar la estructura de votación que debería seguir el bot en la conversación se decidió que se realizaría en un recorrido único indicando el bot paso a paso lo que se debe realizar o añadiendo botones de keyboard para que el usuario continúe o seleccione la opción deseada, estas opciones serán las votaciones que se pueden votar y sus opciones de voto. 
+El bot queda dividido en entre el ```main.py``` donde se encuentra el proceso que seguirá la conversación con el usuario:
+```
+        states={
+            LOGIN: [MessageHandler(Filters.regex('^(Login)$'), login.login)],
+
+            STORE: [MessageHandler(Filters.text, login.store)],
+
+            VOTINGS: [MessageHandler(Filters.regex('^(Vote)$'), votings.votings)],
+
+            VOTING: [MessageHandler(Filters.text, voting.voting)],
+
+            SAVE_VOTE: [MessageHandler(Filters.text,save_vote.save_vote)]
+        },
+
+```
+En la carpeta Bot se encontrarán los archivos . py que contienen las llamadas a la API de Decide (```llamadas.py```):
+
+
+```
+def get_token(credentials):
+
+    r = requests.post(config.API_DECIDE + "authentication/login/", credentials)
+
+    return r
+
+def get_votings(id):
+
+    r = requests.get(config.API_DECIDE + "voting/user/?id="+str(id))
+    return r
+
+def get_user(token):
+    data = {'token': token}
+    r = requests.post(config.API_DECIDE + "authentication/getuser/", data)
+    return r
+
+def save_vote_data(data_dict):
+    
+    headers = {"Authorization": "Token " + data_dict['token'],
+                "Content-Type": "application/json"}
+    
+    r = requests.post(config.API_DECIDE + "store/", json=data_dict, headers = headers)
+
+    print(r.status_code)
+    return r
+```
+El resto de las clases correspondientes a los métodos necesarios para el avance de la conversación. 
+Por último, hay un archivo llamado ```config.py``` ubicado en la carpeta configurations cuyo para configurar el bot para su uso local o despliegue en heroku de manera rápida y eficiente:
+
+```
+API_DECIDE = 'http://egc-decide-moltres.herokuapp.com/'
+#LOCAL
+#API_DECIDE = 'http://localhost:8000/'
+
+BOT_TOKEN = '1061457099:AAEGl9QPI9tZtokcj_WOXk1J20sI_EIOgYk'
+#DEVELOP TOKEN
+#BOT_TOKEN = "983949962:AAEXR0cg1bJ6ixBob-WXanYMKwrSl27HBtY"
+
+#=======HEROKU============
+#WEBHOOK = False
+WEBHOOK = True
+IP = '0.0.0.0'
+PORT = '8443'
+BOT_URL = 'https://api.telegram.org/bot1061457099:AAEGl9QPI9tZtokcj_WOXk1J20sI_EIOgYk'
+HEROKU_APP_NAME = 'decide-cabina-telegram'
+
+```
+
+El proceso que seguirá el Bot para votar será el siguiente:
+
+- Se deberá iniciar mediante el comando ```/start``` en el chat del bot Decide-Cabina-Telegram. El bot se presentará y nos aparecerá en el teclado un botón “Login” que al pulsarlo se escribirá automáticamente “Login” en el chat y el bot nos pedirá que se indique el nombre de usuario y contraseña de la siguiente forma:
+
+    - Username 
+    - Contraseña
+
+- Tras introducir estos datos, el bot se encargará de consultar con la API Decide estos datos y si son correctos continuará el proceso de votación.  De no ser correctos nos indicará un error de autentificación y nos pedirá volver a comenzar. 
+- En el caso de ser correctos estos datos nos aparecerá un botón “Vote” que al pulsarlo se escribirá “Vote” en el chat y continuará el proceso consultando en Decide las votaciones asignadas al usuario.  Al recuperar estas votaciones nos aparecerán las votaciones al igual que los botones anteriores.  Al pulsar en una votación nos mostrará de igual manera las opciones que existen.  Al seleccionar una de estas opciones, el BOT encriptará los datos y se los enviará a Decide.  Si este envío ha funcionado correctamente se le informará al usuario de que todo fue bien y se acabará la conversación con el bot.  Para realizar otra votación se deberá repetir el proceso. En el caso de que el usuario decida cancelar en cualquier momento el proceso deberá teclear ```/cancel```.  Para un resumen del uso del bot, consultar el “readme” del repositorio. 
+
+#### Cambios en el proyecto. 
+
+- Implementar una interfaz mejorada con tecnología moderna: Angular 
+- Interfaz de votación de telegram
+- Facilitar otros tipos de login
+- Poder realizar votaciones múltiples	
+- Mostrar solo votaciones en las que el usuario puede votar
+- Mostrar solo votaciones ya empezadas. 
+- Visualización de nuevos atributos de las votaciones. 
+- Usar componentes .css para la nueva interfaz.  Se ha usado Bootstrap
+- Hacer la interfaz responsive, para que funcione en móviles.
+
 
 ### Visión global del proceso de desarrollo
 
@@ -296,3 +513,4 @@ se presentará un ejercicio con una propuesta concreta de cambio en la que a par
 
 ### Conclusiones y trabajo futuro
 se enunciarán algunas conclusiones y se presentará un apartado sobre las mejoras que se proponen para el futuro (curso siguiente) y que no han sido desarrolladas en el sistema que se entrega
+
