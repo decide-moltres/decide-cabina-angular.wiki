@@ -31,7 +31,15 @@ trabajo. En muchos los casos esto no suele ser así y el documento suele dar por
 El documento del proyecto tendrá (al menos) que sintetizar los siguientes apartados:
 
 ## Resumen ejecutivo (800 palabras aproximadamente)
-Se sintetizará de un vistazo lo hecho en el trabajo y los datos fundamentales. Se usarán palabras para resumir el proyecto presentado. Contendrá, al menos la siguiente información: 
+Desde el equipo de cabina (booth) decidimos desde un principio desarrollar diferentes versiones de la cabina previamente desarrollada por la empresa Wadobo. Para esto decidimos realizar dos nuevas implementaciones de la misma, una usando el framework de desarrollo de aplicaciones web Angular y otra en forma de bot de Telegram.
+
+Debido a que el objetivo era desarrollar dos aplicaciones totalmente independientes de la cabina original y que no van a desarrollarse usando la herramienta original (Django), optamos por realizar nuestras nuevas implementaciones en repositorios diferentes, uno para la aplicación de Angular y otro para el bot de Telegram.
+
+#### Aplicación Angular
+
+Se accede a través de la url de la aplicación desplegada en Heroku, en lugar de la anterior url usada en la versión de Django de Decide.
+
+#### Bot de Telegram
 
 ### Indicadores del proyecto
 
@@ -53,10 +61,11 @@ La tabla contiene la información de cada miembro del proyecto y el total de la 
   * Incremento: principal incremento funcional del que se ha hecho cargo el miembro del proyecto
 
 ### Integración con otros equipos
-Equipos con los que se ha integrado y los motivos por lo que lo ha hecho y lugar en el que se ha dado la integración: 
-* [Nombre-del-equipo](https://github.com/nombredeusuariodegithub): breve descripción de la integración 
-* [Nombre-del-equipo](https://github.com/nombredeusuariodegithub): breve descripción de la integración 
-* [Nombre-del-equipo](https://github.com/nombredeusuariodegithub): breve descripción de la integración 
+
+Desde el principio tomamos la decisión de integrarnos con todos los equipos posibles de decide-moltres que nos permitiera nuestro subsistema. En este caso, al tener el subsistema Cabina, nos hemos integrado con los subsistemas Votación y Autenticación.
+
+* [Autenticación](https://github.com/nombredeusuariodegithub): Implementación de los métodos de autenticación implementados por el equipo de autenticación en la cabina de Angular. 
+* [Votación](https://github.com/nombredeusuariodegithub): Uso de las apis generadas por el equipo de votación y uso de su nuevo modelo y tipos de votación.
 
 ### Descripción del sistema (1.500 palabras aproximadamente)
 se explicará el sistema desarrollado desde un punto de vista funcional y arquitectónico. Se hará una descripción tanto funcional como técnica de sus componentes y su relación con el resto de subsistemas. Habrá una sección que enumere explícitamente cuáles son los cambios que se han desarrollado para el proyecto. 
