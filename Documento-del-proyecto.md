@@ -115,7 +115,7 @@ Una vez que las issues son creadas estas deben ser referenciadas en el footer de
 
 #### Gestión de incidencias externas
 
-En cuanto a las incidencias internas, se ha usado un proyecto de GitHub enlazado al repositorio general de la organización (PONER LINK). En dicho proyecto (Decide-Moltres) se han definido unas etiquetas que nos permitieran saber qué subsistemas estaban involucradas en la misma. Estas etiquetas de los subsistemas son:
+En cuanto a las incidencias internas, se ha usado un proyecto de GitHub enlazado al [repositorio general de la organización](https://github.com/decide-moltres/decide). En dicho proyecto (Decide-Moltres) se han definido unas etiquetas que nos permitieran saber qué subsistemas estaban involucradas en la misma. Estas etiquetas de los subsistemas son:
 
 - ```Cabina```: Grupo Cabina.
 - ```Votación```: Grupo Votación.
@@ -180,6 +180,14 @@ If applicable, add screenshots to help explain your problem.
 Add any other context about the problem here.
 ```
 
+En esta plantilla podemos observar los siguientes apartados a rellenar:
+
+- ```Descripción```: Descripción general del problema.
+- ```Cómo reproducir el error```: Pasos necesarios para replicar el error.
+- ```Comportamiento esperado```: Qué es lo que tiene que pasar.
+- ```Entorno```: Entorno en el que se ha producido el error (navegador, móvil...).
+- ```Contexto adicional```: Cualquier otro dato que pueda ser de utilidad.
+
 ##### Plantilla para Feature
 
 Tipo de issue usada en el caso de querer solicitar que se añada alguna nueva funcionalidad al sistema, seguramente entre diferentes subsistemas.
@@ -206,7 +214,17 @@ A clear and concise description of any alternative solutions or features you've 
 **Additional context**
 Add any other context or screenshots about the feature request here.
 ```
-En este apartado sería ideal que pudiera tener un ejemplo de una incidencia que haya gestionado y que haya dado lugar a un proceso de depuración y cómo, usando el proceso definido, pudo solventarla. 
+
+En esta plantilla podemos observar los siguientes apartados a rellenar:
+
+- ```Relación con un problema```: Descripción del problema si la issue está relacionada con uno.
+- ```Solución deseada```: Solución preferible del creador de la issue.
+- ```Alternativas```: Alternativas que se le ocurran al creador de la issue.
+- ```Contexto adicional```: Cualquier otro dato que pueda ser de utilidad.
+
+Ejemplo de issue siguiendo este patrón:
+
+[Añadir api que devuelva las votaciones de un usuario dado](https://github.com/decide-moltres/decide/issues/2)
 
 ### Gestión del código fuente (1.500 palabras aproximadamente)
 se explicarán los procesos, técnicas y herramientas para la gestión del código del proyecto. Evite poner información de las herramientas en sí que se pueda encontrar en fuentes bibliográficas o internet. Si es del caso haga referencia a ellas. Céntrese en los aspectos particulares de su proyecto en concreto: 
