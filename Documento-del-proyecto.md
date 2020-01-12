@@ -36,42 +36,47 @@ El documento del proyecto tendrá (al menos) que sintetizar los siguientes apart
 
 2.
 
-## Resumen ejecutivo (800 palabras aproximadamente)
+## Resumen ejecutivo
 Desde el equipo de cabina (booth) decidimos desde un principio desarrollar diferentes versiones de la cabina previamente desarrollada por la empresa Wadobo. Para esto decidimos realizar dos nuevas implementaciones de la misma, una usando el framework de desarrollo de aplicaciones web Angular y otra en forma de bot de Telegram.
 
 Debido a que el objetivo era desarrollar dos aplicaciones totalmente independientes de la cabina original y que no van a desarrollarse usando la herramienta original (Django), optamos por realizar nuestras nuevas implementaciones en repositorios diferentes, uno para la aplicación de Angular y otro para el bot de Telegram.
 
 #### Aplicación Angular
 
-Se accede a través de la url de la aplicación desplegada en Heroku, en lugar de la anterior url usada en la versión de Django de Decide. La aplicación ahora sirve páginas dinámicas en lugar de las páginas estáticas devueltas por Django. Además de esto, los usuarios autenticados en el sistema, pueden ver las votaciones en las que está censados, no teniendo que cambiar de votación de la forma antigua (cambiando la url). Además, en las votaciones de tipo "Senate" se permite la respuesta múltiple.
+Se accede a través de la url de la aplicación desplegada en Heroku, en lugar de la anterior url usada en la versión de Django de Decide. La aplicación ahora sirve páginas dinámicas en lugar de las páginas estáticas devueltas por Django. Además de esto, los usuarios autenticados en el sistema, pueden ver las votaciones en las que está censados, no teniendo que cambiar de votación de la forma antigua (cambiando la url).
+
+Además de lo anterior, en esta aplicación se han integrado varios cambios de otros susbsistemas, como los distintos tipos de autenticación implementados por el equipo de autenticación o diversos cambios en lo referente a las votaciones, como por ejemplo el uso de los nuevos atributos de las votaciones (partido político, provincia...) o los nuevos tipos de votaciones (permitiendo alguna de ellas la selección múltiple de opciones).
 
 #### Bot de Telegram
+
+Se ha generado un bot de Telegram usando el lenguaje Python que permite realizar funciones de votación sobre el sistema Decide. Esto incluye el autenticarse mediante usuario y contraseña, obtener las votaciones en las que está censado el usuario autenticado y realizar votaciones simples.
 
 ### Indicadores del proyecto
 
 (_debe dejar enlaces a evidencias que permitan de una forma sencilla analizar estos indicadores, con gráficas y/o con enlaces_)
 
-Miembro del equipo  | Horas | Commits | LoC | Test | Issues | Incremento |
-------------- | ------------- | ------------- | ------------- | ------------- | ------------- |  ------------- | 
-[Bueno Menéndez, Rubén](https://github.com/rubbuemen) | HH | XX | YY | ZZ | II | Descripción breve 
-[de los Reyes García, José Manuel](https://github.com/JMdelosReyes) | HH | XX | YY | ZZ | II | Descripción breve 
-[Martínez Andrades, Christian](https://github.com/Christian-martinez-andrades) | HH | XX | YY | ZZ | II | Descripción breve
-[Mohamed Pérez, Abdelha](https://github.com/AbdelahMP) | HH | XX | YY | ZZ | II | Descripción breve 
-**TOTAL** | tHH  | tXX | tYY | tZZ | tII | Descripción breve 
+| Miembro del equipo                                                             | Horas | Commits | LoC   | Test | Issues | Incremento                             |
+| ------------------------------------------------------------------------------ | ----- | ------- | ----- | ---- | ------ | -------------------------------------- |
+| [Bueno Menéndez, Rubén](https://github.com/rubbuemen)                          | 75    | 42      | YY    | ZZ   | II     | Descripción breve                      |
+| [de los Reyes García, José Manuel](https://github.com/JMdelosReyes)            | 80    | 31      | 15644 | 10   | 16     | Desarrollo de la aplicación en Angular |
+| [Martínez Andrades, Christian](https://github.com/Christian-martinez-andrades) | 75    | 31      | YY    | ZZ   | II     | Descripción breve                      |
+| [Mohamed Pérez, Abdelha](https://github.com/AbdelahMP)                         | 70    | 16      | YY    | ZZ   | II     | Descripción breve                      |
+| **TOTAL**                                                                      | tHH   | tXX     | tYY   | tZZ  | tII    | Descripción breve                      |
 
-La tabla contiene la información de cada miembro del proyecto y el total de la siguiente forma: 
-  * Commits: solo contar los commits hechos por miembros del equipo, no lo commits previos
-  * LoC (líneas de código): solo contar las líneas producidas por el equipo y no las que ya existían o las que se producen al incluir código de terceros
-  * Test: solo contar los test realizados por el equipo nuevos
-  * Issues: solo contar las issues gestionadas dentro del proyecto y que hayan sido gestionadas por el equipo
-  * Incremento: principal incremento funcional del que se ha hecho cargo el miembro del proyecto
+En la tabla puede verse la siguiente información sobre la contribución de cada miembro del equipo al proyecto: 
+  * Commits: Commits hechos por cada miembro.
+  * LoC (Líneas de código): Líneas de código generadas por cada miembro.
+  * Test: Tests generados por cada miembro.
+  * Issues: Issues internas gestionadas por cada miembro del equipo.
+  * Incremento: Principal incremento funcional del que se ha hecho cargo el miembro del proyecto
 
 ### Integración con otros equipos
 
-Desde el principio tomamos la decisión de integrarnos con todos los equipos posibles de decide-moltres que nos permitiera nuestro subsistema. En este caso, al tener el subsistema Cabina, nos hemos integrado con los subsistemas Votación y Autenticación.
+Desde el principio tomamos la decisión de integrarnos con todos los equipos posibles de decide-moltres que nos permitiera nuestro subsistema. En este caso, al tener el subsistema Cabina, nos hemos integrado con los subsistemas Votación y Autenticación, ya que son los equipos con los que estamos directamente relacionados
 
-* [Autenticación](https://github.com/decide-moltres/decide-Auth): Implementación de los métodos de autenticación implementados por el equipo de autenticación en la cabina de Angular. 
-* [Votación](https://github.com/decide-moltres/decide-votacion): Uso de las apis generadas por el equipo de votación y uso de su nuevo modelo y tipos de votación.
+* [Autenticación](https://github.com/decide-moltres/decide-Auth): Implementación de los métodos de autenticación añadidos por el equipo de autenticación en la cabina de Angular. Estos métodos los han ido añadiendo en la aplicación Decide en Django, por lo que nosotros desde la aplicación Angular hacíamos uso de esos métodos mediante la api proporcionada.
+* [Votación](https://github.com/decide-moltres/decide-votacion): Uso de las apis generadas por el equipo de votación y uso de su nuevo modelo y tipos de votación. El equipo de votación ha ido modificando los modelos de votación y las apis disponibles en su módulo de Django, mientras que nosotros hemos ido modificando en la aplicación Angular teniendo en cuenta dichos cambios (nuevos atributos en los modelos, nuevos tipos de votación, etc.).
+
 
 ### Descripción del sistema (1.500 palabras aproximadamente)
 se explicará el sistema desarrollado desde un punto de vista funcional y arquitectónico. Se hará una descripción tanto funcional como técnica de sus componentes y su relación con el resto de subsistemas. Habrá una sección que enumere explícitamente cuáles son los cambios que se han desarrollado para el proyecto. 
