@@ -59,7 +59,7 @@ Se ha generado un bot de Telegram usando el lenguaje Python que permite realizar
 | ------------------------------------------------------------------------------ | ----- | ------- | ----- | ---- | ------ | -------------------------------------- |
 | [Bueno Menéndez, Rubén](https://github.com/rubbuemen)                          | 75    | 42      | YY    | 9   | II     | Descripción breve                      |
 | [de los Reyes García, José Manuel](https://github.com/JMdelosReyes)            | 80    | 31      | 15644 | 10   | 16     | Desarrollo de la aplicación en Angular (desarrollo, testing y despliegue)|
-| [Martínez Andrades, Christian](https://github.com/Christian-martinez-andrades) | 75    | 31      |  857  | 6   | 12     | Desarrollo de la aplicación en Angular (desarrollo, testing) y Telegram (desarrollo, testing y despliegue)                     |
+| [Martínez Andrades, Christian](https://github.com/Christian-martinez-andrades) | 75    | 32      |  857  | 6   | 12     | Desarrollo de la aplicación en Angular (desarrollo, testing) y Telegram (desarrollo, testing y despliegue)                     |
 | [Mohamed Pérez, Abdelha](https://github.com/AbdelahMP)                         | 70    | 16      | 496    | 9   | 13     | Descripción breve                      |
 | **TOTAL**                                                                      | 300   | tXX     | tYY   | 34  | tII    | Descripción breve                      |
 
@@ -987,7 +987,7 @@ deploy:
   app: decide-cabina-telegram
   ```
 
-````config.py```
+```config.py```
 
 ```
 API_DECIDE = 'http://localhost:8000/'
