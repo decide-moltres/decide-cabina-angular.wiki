@@ -76,17 +76,44 @@ Debe dar una visión general del proceso que ha seguido enlazándolo con las her
 ### Entorno de desarrollo (800 palabras aproximadamente)
 debe explicar cuál es el entorno de desarrollo que ha usado, cuáles son las versiones usadas y qué pasos hay que seguir para instalar tanto su sistema como los subsistemas relacionados para hacer funcionar el sistema al completo. Si se han usado distintos entornos de desarrollo por parte de distintos miembros del grupo, también debe referenciarlo aquí. 
 
-### Gestión de incidencias (1.500 palabras aproximadamente)
-se describirá el proceso de gestión de incidencias que ha seguido en el proyecto. También deberá enlazar partes de su proyectos donde se evidencie que ha seguido ese proceso. 
+### Gestión de incidencias
+El proceso de gestión de incidencias (issues) que hemos seguido en nuestro subsistema (cabina) puede diferenciarse en tipos, gestión de incidencias internas y gestión de incidencias externas. En cualquier caso, estas incidencias son gestionadas mediante las issues de GitHub.
 
-La gestión de incidencias debería contener explícitamente dos apartados. Uno de cómo se han gestionado la incidencias internas y otro el cómo se han gestionado y se ofrece protocolo para gestionar las incidencias externas tanto las recibidas como las que se reporten a otros subsistemas. Las internas son aquellas incidencias relacionadas con el propio equipo, las externas son aquellas que se gestionan con el resto de equipos del proyecto.
+#### Gestión de incidencias internas
 
-Cuando una incidencia esté relacionada con un _commit_, señalar el _commit_ dentro de la propia incidencia y viceversa. 
+Por lo general, las incidencias son creadas por los responsables de cada uno de los dos proyectos, aunque no es algo obligatorio y, dado el caso, cualquier miembro del equipo puede crear alguna incidencia.
 
-Céntrese en los aspectos particulares de su proyecto en concreto:
-* Guía de cómo y cuándo crear incidencias: dé enlaces concretos a ejemplos que se puedan ver en su repositorio de cómo ha seguido esas guías.
-* Plantilla(s) que ha usado para la gestión de incidencias
-* Elementos de las incidencias: prioridad, estado, tipo, roles
+Dado que tenemos dos proyectos y, por lo tanto, dos repositorios distintos (decide-cabina-angular y decide-cabina-telegram), decidimos crear un proyecto en GitHub llamado Cabina en el que poner todas las issues referentes a estos proyectos/repositorios. Las issues referentes a cada uno de estos repositorios pueden diferenciarse mediante el uso de las siguientes etiquetas/tags:
+
+- ```Angular```: La issue hace referencia al proyecto Angular.
+- ```Telegram```: La issue hace referencia al proyecto del bot de Telegram.
+
+En cuanto a la fecha en la que tiene que estar lista una issue se han usado como etiquetas/tags los diferentes milestones de la asignatura, siendo estos:
+
+- ```M1```: Sistema funcionando con incremento.
+- ```M2```: Taller de automatización.
+- ```M3```: Entrega y defensa de proyectos.
+
+Para poder diferenciar el tipo de una issue hemos usado las siguientes etiquetas/tags:
+
+- ```feat```: Hace referencia a una nueva característica o funcionalidad.
+- ```config```: Hace referencia a una issue de configuración.
+- ```docs```: La issue es de documentación.
+- ```fix```: Algo no funciona correctamente o falla directamente.
+- ```refactor```: Cambio en el código sin cambiar su funcionalidad.
+- ```test```: Issue haciendo referencia a testing.
+
+En cuanto a las prioridades de las issues, se han gestionado mediante el uso de las siguientes etiquetas/tags:
+
+- ```priority:low```: La issue no es demasiado importante.
+- ```priority:medium```: La issue tiene cierta importancia y es mejor que se resuelva rápido.
+- ```priority:high```: La issue debe resolverse lo antes posible.
+
+Finalmente, cada issue debe tener al menos un miembro del equipo asignado en función de la dificultad o prioridad de la misma.
+
+Una vez que las issues son creadas estas deben ser referenciadas en el footer de los commits relacionados con las mismas, de forma que haya trazabilidad entre issues y commits, tal y como se indica en la plantilla de los commits.
+
+#### Gestión de incidencias externas
 
 En este apartado sería ideal que pudiera tener un ejemplo de una incidencia que haya gestionado y que haya dado lugar a un proceso de depuración y cómo, usando el proceso definido, pudo solventarla. 
 
