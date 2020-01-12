@@ -495,11 +495,122 @@ se explicarán los procesos, técnicas y herramientas para la gestión del códi
 * Guía de cómo y cuándo hacer _commits_: dé enlaces concretos a ejemplos que se puedan ver en su repositorio de cómo ha seguido esas guías. 
 * _Usage model_ del repositorio: ¿cómo se gestiona el repositorio tanto del proyecto general como de su subproyecto?
 
-### Gestión de la construcción e integración continua (1.500 palabras aproximadamente)
-Se explicarán los procesos, técnicas y herramientas para la gestión de la construcción e integración continua del proyecto. Evite poner información de las herramientas en sí que se pueda encontrar en fuentes bibliográficas o internet. Si es del caso haga referencia a ellas. Céntrese en los aspectos particulares de su proyecto en concreto: 
-* Proceso de integración continua que usa
-* Herramientas que está usando para dar soporte a ese proceso
-* Cuáles son los (al menos) 5 indicadores de calidad de los builds que ha utilizado para guiar su proceso. De detalles sobre este aspecto. 
+### Gestión de la construcción e integración continua 
+#### Herramientas usadas:
+- Codacy
+- Travis
+- Heroku
+- GitHub
+  
+Al estar los proyectos desarrollados en Angular y el otro ser un Bot de Telegram en Python (no tiene interfaz en sí) la integración con las herramientas anteriormente mencionadas ha tenido que ser adaptadas, partiendo de los conocimientos previos obtenidos en su integración con el proyecto en Django Decide.
+
+#### Angular
+
+Para el proyecto de Angular hay que crear un servidor de node que de soporte a heroku para poder construir el proyecto. 
+Este servidor node está definido en el archivo ```server.js```:
+```
+//Install express server
+const express = require('express');
+const path = require('path');
+
+const app = express();
+
+// Serve only the static files form the dist directory
+app.use(express.static(__dirname + '/dist/decide-cabina-angular'));
+
+app.get('/*', function (req, res) {
+
+  res.sendFile(path.join(__dirname + '/dist/decide-cabina-angular/index.html'));
+});
+
+// Start the app by listening on the default Heroku port
+app.listen(process.env.PORT || 8080);
+```
+
+En él se indican las rutas y los archivos principales junto con el puerto en el que heroku debe desplegar. 
+El despliegue en travis hay que adaptarlo al lenguaje utilizado dado que el aprendido en la asignatura corresponde a Python ahora hay que adaptarlo a los comandos node que necesarios. Por ello el ```travis.xml``` quedaría:
+```
+dist: trusty
+sudo: required
+language: node_js
+node_js:
+- '12'
+```
+Donde se define el lenguaje y la versión.  Similar al usado en decide pero con otro lenguaje.  
+branches:
+```
+  only:
+  - master
+  ```
+Para seleccionar el Branch donde se ubica el código que queremos que se sincronice con travis
+```
+addons:
+  apt:
+    sources:
+    - google-chrome
+    packages:
+    - google-chrome-stable
+```
+Para que añada dependencias de Chrome
+```
+before_script:
+- npm install -g @angular/cli
+script:
+- npm install
+- npm run test -- --watch=false --no-progress --browsers=ChromeHeadlessNoSandbox --code-coverage
+- npm run build
+after_success:
+   - npm run codacy
+deploy:
+  provider: heroku
+  app: decide-angular
+  strategy: git
+  api_key:
+    secure: jw0gR6wPAwVA4nsQZBB+9UwNDlirP/fUiTGbr3FzBIkqk02+RhFFoyniexdj0+MQ9y4FKG5JmMzVMrsEKnknnzdkSKQLq3pzWZZt5d1ZnLbOr15AMZcfvWoJH496jQCSL5i0eSPlNdHhIf5ZvPWZ6ERLfayA4hCdL5Ti0qsEjpMv+gv5I5EWmAjLJhOyRyCRhMtuF3EV9AWayiUY4wFVAXb/uvfJEho5VyJg9WPfwXBiNyLkuXiEWvtSZwv2oYKV5p2jUx21SNxYIqDf/NEpl3WHYRihadSw+MLJvE2kGe6gUVhhG1UGD5OZEvUAbyn+nmmTt7ep1XDsjgLD4IHIo2pIjyCCRUXe3HX9IICbgxiph8GtrVCmJih+fCFd0dU0YJk1jW8dzsP4cwr+LwdswuI7A8YfnTnW57JxbxVgYc82zHhWCCkVvqyXDGxSICqnOcyB0uJ3oC7XMH8/lKtLqMVxBtM22jwfnfcmKfmaQTs5gv2CAzRW43Kr64JrD0FoKvnKTZo2jo4pXpRgNtbMtonuyR5WuRbsaQYLPkRS4YjYa1IiYdD5YDQSPHXYC2rS71Nb17i+urkFpWKTaPYZDmYsp9mWXMIdvepzDOd1j/l9HHYOPufF9bN6izkqYRwqi9GxqvdRK2X17GbvOpvB7zweRVcbUVOOiOXSZhnRtow=
+```
+
+De nuevo es parecido al conocido para Django Decide pero como se puede observar se instala utilizando los comandos de node.
+
+No es necesario un requirements.txt dado que al realizar ```npm install``` se instalará correctamente todas las dependencias necesarias. 
+
+#### Telegram
+Para el proyecto de Telegram hubo que habilitar el el webhook y definir:
+
+- Webhook: booleano que indicará si queremos trabajar en local o despliegue
+- La url del bot que queda definida con https://api.telegram.org/bot + token del bot (Como conseguir el token del bot está en el apartado de descripción del sistema)
+- El nombre de nuestra app de heroku
+- IP = 0. 0. 0. 0
+- El puerto, este será definido como 8443 dado que no da problemas con heroku. 
+- La url de decide.  Para usar el bot de manera local, se conectaba con el decide local de cada desarrollador pero para su despliegue y construcción es necesario definir la URL donde se ubica el Decide-Moltres ( en él están integrados los cambios del resto de subsistemas). 
+  
+Una vez realizada esta configuración en el ```config.py``` es necesario que si webhook está activo se cargue la configuración en el ```main.py```:
+```
+ if(config.WEBHOOK):
+        PORT = int(os.environ.get("PORT", config.PORT))
+        updater.start_webhook(listen="0.0.0.0",
+                              port=PORT,
+                              url_path=config.BOT_TOKEN)
+        updater.bot.set_webhook("https://{}.herokuapp.com/{}".format(config.HEROKU_APP_NAME, config.BOT_TOKEN))
+    else:
+        updater.start_polling()
+
+```
+
+Por último hay que crear el archivo ```Procfile``` que contenga ```web:Python main.py``` para la ejecución de este archivo como principal. 
+
+La configuración del ```travis.yml``` permanece poca alterada dado que Django y el bot están programados en Python.  Aún así contiene ciertos cambios dado que no hay que instalar ciertas dependencias y los test se encuentran en otra ruta. 
+Mencionar que no es necesario un travis local settings y que la integración con codacy permanece invariable. 
+ 
+#### Indicadores de calidad
+ESLint 6.8.0:
+- No console
+- Quotes -> single
+- Semi (requite or disallow semicolons instead of ASI) -> always
+- Prohibit ```Null``` Comparisions ```==```
+- ```@typescript``` eslint: Explicit function return type
+- Require/Prohibit Yoda Conditions -> never
+- ```@typescript``` eslint: No unused vars
+- Enforce ```let``` or ```const```
 
 ### Gestión de liberaciones, despliegue y entregas (1.500 palabras aproximadamente)
 Se explicarán los procesos, técnicas y herramientas para la gestión de las liberaciones, despliegue y entregas del proyecto. Evite poner información de las herramientas en sí que se pueda encontrar en fuentes bibliográficas o internet. Si es del caso haga referencia a ellas. Céntrese en los aspectos particulares de su proyecto en concreto: 
