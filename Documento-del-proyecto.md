@@ -76,8 +76,44 @@ Desde el principio tomamos la decisión de integrarnos con todos los equipos pos
 ### Descripción del sistema (1.500 palabras aproximadamente)
 se explicará el sistema desarrollado desde un punto de vista funcional y arquitectónico. Se hará una descripción tanto funcional como técnica de sus componentes y su relación con el resto de subsistemas. Habrá una sección que enumere explícitamente cuáles son los cambios que se han desarrollado para el proyecto. 
 
-### Visión global del proceso de desarrollo (1.500 palabras aproximadamente)
-Debe dar una visión general del proceso que ha seguido enlazándolo con las herramientas que ha utilizado. Ponga un ejemplo de un cambio que se proponga al sistema y cómo abordaría todo el ciclo hasta tener ese cambio en producción. 
+### Visión global del proceso de desarrollo
+
+Junto a los demás subsistemas, cabe señalar que los que han mostrado mayor interés en la visión global del proceso de desarrollo han sido principalmente para nuestra integración: autenticación y votación, aunque cabe destacar también el interés en la comunicación de visualización y censo.
+
+Hubiera sido interesante tener otros subsistemas en el desarrollo, pero como no ha habido grupos para estos desde el primer momento, entonces hemos debido utilizar lo proporcionado de base.
+
+En cuanto al desarrollo del proyecto, tendriamos que diferenciar entre una parte de organización, tanto interna de nuestro subsistema Cabina como con el resto de los subsistemas de nuestra organización (Moltres). Por otro lado, tendríamos que diferenciar una parte de desarrollo de código interna y en conjunto con el resto de susbistemas de nuestra organización.
+
+Respecto a la organización interna, decidimos asignar un project manager que se encargase de repartir de manera equitativa y organizada el trabajo a realizar. Se realizó un grupo de WhatsApp para los miembros de Cabina en donde llevabamos un seguimiento y control del proyecto, junto a dudas de este.
+
+Entre todos los subsistemas nos hemos organizado de manera que hubiera un lider con el que comunicarse en cada subsistema (en nuestro caso, el project manager), y así evitar conflictos o desacuerdos debido a problemas de comunicación. Dicha comunicación se ha realizado a través de un grupo en común en Telegram.
+Decidimos que lo más adecuado sería tener una organización en GitHub en común con el resto de subsistemas, en donde habría un repositorio común bifurcado del repositorio base y por otro lado, cada subsistema tendríamos nuestros propios repositorios, ya sean clonados o creados desde cero como ha sido en nuestro caso para nuestro proyecto en Angular y para el bot de Telegram. En dicha organización, aparecemos todos los miembros de Moltres divididos en equipos correspondientes a los subsistemas.
+Por otro lado, cada subsistemas ha gestionado los problemas creando un tablero kanban del proyecto particular. En nuestro caso, tenemos uno llamado [Cabina](https://github.com/orgs/decide-moltres/projects/2), el cual ha permanecido privado durante el desarrollo pero ahora está público para su posible visualización por ajenos. Además, tenemos todos los de la organización Moltres un proyecto en común donde solicitamos las incorporaciones que necesitamos o problemas que se dan y que afectan al desarrollo en común.
+
+La forma en la que se ha trabajado en el repositorio bifurcado en común con el resto de susbistemas, ha sido teniendo una rama por subsistema y a parte otra de desarrollo, de manera que cuando se quería incoporar un nuevo cambio a esta rama, habría que realizar un "pull request", el cual sería aceptado por un acuerdo previo por dos representantes de otro subsistema diferente al que realizó dicho "pull request". Finalmente, cuando se ha realizado toda la integración del proyecto, se lanzó una versión en la rama principal "master".
+
+Para la forma en la que hemos trabajado internamente los del subsistema Cabina, hemos decidido desarrollar el código en una rama de desarrollo, de manera que cuando teníamos una gran parte implementada, incorporábamos dicho trabajo a la rama principal "master". El resto de susbistemas ha sido libre de trabajar con la estrategia de ramas que quisieran.
+
+Además de trabajar con GitHub, hemos hecho uso de tres herramientas adicionales entre toda la organización. Estos son: 
+
+1. [Travis (haga click para ver todos los repositorios incorporados de la organización)](https://travis-ci.org/decide-moltres)
+2. [Codacy (haga click para ver todos los repositorios incorporados de la organización)](https://app.codacy.com/gh/decide-moltres)
+3. [Heroku (haga click para ver la aplicación en común)](https://egc-decide-moltres.herokuapp.com/admin)
+
+Como podemos observar, para *Travis* cada subsistema tiene configurado sus propios repositorios y además el repositorio en común para realizar la integración continua. En nuestro caso particular tanto para nuestro repositorio en Angular como para nuestro bot de Telegram, se realizará el conjunto de pruebas cada vez que se haga un "push" a la rama principal master unicamente. De esta forma verificamos si se superan con éxito.
+
+De la misma manera, para *Codacy* cada subsistema tiene configurado sus propios repositorios y aunque acordamos al principio todos los subsistemas de la organización tener en común una serie de patrones a seguir, decidimos descartarlo a posteriori debido a inconsistencias, por lo que cada subsistema decidimos por nuestra cuenta los patrones a llevar a cabo. Nosotros explicamos los patrones que hemos seguido en la sección de Gestión de la construcción e integración continua.
+
+En el caso de *Heroku*, toda la organización comparte un proyecto único desplegado sobre la rama principal "master", en la que se encontrará todo el desarrollo en conjunto con los otros subsistemas.
+Además, nosotros en particular, tenemos un despliegue realizado para nuestra aplicación en Angular: https://decide-angular.herokuapp.com/
+
+Por último, se pone un ejemplo del protocolo de actuación llevado a cabo para el cambio propuesto al sistema, como es la realización de la aplicación base hecha en Python con Django pasada a una aplicación hecha en TypeScript con Angular:
+
+1. En primer lugar, se realiza una "issue" en el tablero kanban del proyecto Cabina, con las etiquetas correspondientes asignadas, la persona correspondiente asignada y el milestone objetivo.
+2. Después, se desarrolla el código pertinente a dicho "issue" y cuando está finalizado, se realiza un commit con el formato acordado (ver Gestión del Código) haciendo referencia al "issue". Finalmente se realiza un push a la rama develop.
+3. Se pasa dicha "issue" a revisión para que el resto de componentes del equipo de Cabina puedan comprobar su correcta implementación y cuando está revisado, se cierra y se mueve a "Hecho".
+4. Tras realizar la incorporación y revisión de un número determinado de issues, se realiza un "merge" a la rama principal "master". Tras esto se realizará la toda la integración continua de pruebas en Travis y el despliegue en Heroku.
+
 
 ### Entorno de desarrollo (800 palabras aproximadamente)
 debe explicar cuál es el entorno de desarrollo que ha usado, cuáles son las versiones usadas y qué pasos hay que seguir para instalar tanto su sistema como los subsistemas relacionados para hacer funcionar el sistema al completo. Si se han usado distintos entornos de desarrollo por parte de distintos miembros del grupo, también debe referenciarlo aquí. 
