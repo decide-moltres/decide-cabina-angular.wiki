@@ -58,8 +58,8 @@ Se ha generado un bot de Telegram usando el lenguaje Python que permite realizar
 | Miembro del equipo                                                             | Horas | Commits | LoC   | Test | Issues | Incremento                             |
 | ------------------------------------------------------------------------------ | ----- | ------- | ----- | ---- | ------ | -------------------------------------- |
 | [Bueno Menéndez, Rubén](https://github.com/rubbuemen)                          | 75    | 42      | YY    | 9   | II     | Descripción breve                      |
-| [de los Reyes García, José Manuel](https://github.com/JMdelosReyes)            | 80    | 31      | 15644 | 10   | 16     | Desarrollo de la aplicación en Angular |
-| [Martínez Andrades, Christian](https://github.com/Christian-martinez-andrades) | 75    | 31      |  857  | 6   | 12     | Descripción breve                      |
+| [de los Reyes García, José Manuel](https://github.com/JMdelosReyes)            | 80    | 31      | 15644 | 10   | 16     | Desarrollo de la aplicación en Angular (desarrollo, testing y despliegue)|
+| [Martínez Andrades, Christian](https://github.com/Christian-martinez-andrades) | 75    | 31      |  857  | 6   | 12     | Desarrollo de la aplicación en Angular (desarrollo, testing) y Telegram (desarrollo, testing y despliegue)                     |
 | [Mohamed Pérez, Abdelha](https://github.com/AbdelahMP)                         | 70    | 16      | YY    | 9   | II     | Descripción breve                      |
 | **TOTAL**                                                                      | tHH   | tXX     | tYY   | 34  | tII    | Descripción breve                      |
 
