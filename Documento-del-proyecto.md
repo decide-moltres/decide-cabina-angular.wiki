@@ -1,42 +1,16 @@
-El documento del proyecto debe ser un documento que sintetice los aspectos del proyecto elegido para su desarrollo con respecto a los temas vistos en clases.
-
-Debe tener claramente identificados los nombres y apellidos de cada componente, grupo al que pertenecen (1 o 2, mañana o tarde), curso académico, nombre del proyecto (deliberaciones, almacenamiento,...) e ID de ópera. Use este [[modelo de portada]] para el documento del proyecto y alójelo en su repositorio o en una página del [wiki](https://1984.lsi.us.es/wiki-egc/) de la asignatura.  
-
-Debe ser un documento visual en el formato que elija el grupo. Puede ser una presentación, puede ser un vídeo, pueden ser una mezcla de diferentes estilos.
-
-A pesar de ser un documento visual, debe ser un documento presentado de manera profesional guardando la forma en los estilos y contenidos y con el máximo nivel de rigor académico y profesional.
-
-Este curso se recomienda que el documento se aloje o bien en el [wiki de la asignatura](https://1984.lsi.us.es/wiki-egc/) o bien en el repositorio del proyecto usando para ello el lenguaje de [markdown](https://guides.github.com/features/mastering-markdown/) que ofrece github. 
-
-Tenga en cuenta los siguientes comentarios generales: 
-
-* Siempre enumerar las secciones y subsecciones o en su caso use etiquetas de encabezado como las que se disponen en los lenguajes tipo _markdown_
-* Todas las figuras deben tener una leyenda y deben ser referenciadas y explicadas en el cuerpo del texto del documento.
-* Evitar repetir la misma información en varios sitios. En un informe técnico se debe intentar contar las cosas en un solo sitio salvo el resumen, introducción y conclusiones en donde es frecuente repetir información y, en caso de tener que repetir algo para aclarar la lectura del texto se debe poner una referencia al sitio principal donde se dan detalles del asunto en cuestión. Ejemplo: Como se explica en la Sección X.Y, el entorno de desarrollo que se usa en el proyecto es ZZZZ.
-
-* Debe quedar clara, en cada bloque, la diferencia entre:
-  * el proceso abstracto de gestión definido
-  * la herramienta que da soporte e implementa  dicho proceso y cómo se usa dicha herramienta
-  * la posible descripción de la instalación de dicha herramienta si es que fuera relevante y necesario. En muchos casos podría ser más práctico poner un vídeo y poner un enlace al mismo describiendo estos pasos.
-  * evidencias de que ha seguido el proceso descrito con las herramientas descritas en su propio proyecto 
-  * lecciones aprendidas si las hubiera. En este apartado se pueden poner reflexiones y lecciones aprendidas. Se hizo algo de una forma y se ha visto que, tal vez, hubiera sido mejor hacerlo de otro modo. 
-
-En el proceso abstracto se define la norma de uso del proceso sin especificar nada concreto con respecto a una herramienta determinada (e.g. Git). En la parte de cómo dar soporte a ese proceso con una herramienta determinada se especifican detalles de cómo dar soporte al proceso abstracto con la herramienta. Por último, en las evidencias se deben enlazar a partes del repositorio de su proyecto donde se pueda ver que ha seguido los procesos y herramientas descritos. Recuerde que **Las herramientas son medios que dan soporte a un proceso, no son el proceso**.
-
-* Pensar en todo momento que el documento debería ser comprensible por otros compañeros vuestros que no hayan hecho el 
-trabajo. En muchos los casos esto no suele ser así y el documento suele dar por asumidos muchos conocimientos y  no pone referencias a dónde buscar más información.
-
-# Apartados del documento 
-
-El documento del proyecto tendrá (al menos) que sintetizar los siguientes apartados:
-
 ## Índice
 
-1. 
+1. [Resumen ejecutivo](#id1)
+2. [Descripción del sistema](#id2)
+3. [Visión global del proceso de desarrollo](#id3)
+4. [Entorno de desarrollo](#id4)
+5. [Gestión de incidencias](#id5)
+6. [Gestión del código fuente](#id6)
+7. [Gestión de la construcción e integración continua](#id7)
+8. [Gestión de liberaciones, despliegue y entregas](#id8)
+9. [Conclusiones y trabajo futuro](#id9)
 
-2.
-
-## Resumen ejecutivo
+## Resumen ejecutivo<a name="id1"></a>
 Desde el equipo de cabina (booth) decidimos desde un principio desarrollar diferentes versiones de la cabina previamente desarrollada por la empresa Wadobo. Para esto decidimos realizar dos nuevas implementaciones de la misma, una usando el framework de desarrollo de aplicaciones web Angular y otra en forma de bot de Telegram.
 
 Debido a que el objetivo era desarrollar dos aplicaciones totalmente independientes de la cabina original y que no van a desarrollarse usando la herramienta original (Django), optamos por realizar nuestras nuevas implementaciones en repositorios diferentes, uno para la aplicación de Angular y otro para el bot de Telegram.
@@ -55,13 +29,13 @@ Se ha generado un bot de Telegram usando el lenguaje Python que permite realizar
 
 (_debe dejar enlaces a evidencias que permitan de una forma sencilla analizar estos indicadores, con gráficas y/o con enlaces_)
 
-| Miembro del equipo                                                             | Horas | Commits | LoC   | Test | Issues | Incremento                             |
-| ------------------------------------------------------------------------------ | ----- | ------- | ----- | ---- | ------ | -------------------------------------- |
-| [Bueno Menéndez, Rubén](https://github.com/rubbuemen)                          | 75    | 42      | YY    | 9   | II     | Descripción breve                      |
-| [de los Reyes García, José Manuel](https://github.com/JMdelosReyes)            | 80    | 31      | 15644 | 10   | 16     | Desarrollo de la aplicación en Angular (desarrollo, testing y despliegue)|
-| [Martínez Andrades, Christian](https://github.com/Christian-martinez-andrades) | 75    | 32      |  857  | 6   | 12     | Desarrollo de la aplicación en Angular (desarrollo, testing) y Telegram (desarrollo, testing y despliegue)                     |
-| [Mohamed Pérez, Abdelha](https://github.com/AbdelahMP)                         | 70    | 16      | 496    | 9   | 13     | Desarrollo de la aplicación en Angular (desarrollo, testing) y Telegram (desarrollo y testing)                      |
-| **TOTAL**                                                                      | 300   | tXX     | tYY   | 34  | tII    | Descripción breve                      |
+| Miembro del equipo                                                             | Horas | Commits | LoC   | Test | Issues | Incremento                                                                                                 |
+| ------------------------------------------------------------------------------ | ----- | ------- | ----- | ---- | ------ | ---------------------------------------------------------------------------------------------------------- |
+| [Bueno Menéndez, Rubén](https://github.com/rubbuemen)                          | 75    | 42      | YY    | 9    | II     | Descripción breve                                                                                          |
+| [de los Reyes García, José Manuel](https://github.com/JMdelosReyes)            | 80    | 31      | 15644 | 10   | 16     | Desarrollo de la aplicación en Angular (desarrollo, testing y despliegue)                                  |
+| [Martínez Andrades, Christian](https://github.com/Christian-martinez-andrades) | 75    | 32      | 857   | 6    | 12     | Desarrollo de la aplicación en Angular (desarrollo, testing) y Telegram (desarrollo, testing y despliegue) |
+| [Mohamed Pérez, Abdelha](https://github.com/AbdelahMP)                         | 70    | 16      | 496   | 9    | 13     | Desarrollo de la aplicación en Angular (desarrollo, testing) y Telegram (desarrollo y testing)             |
+| **TOTAL**                                                                      | 300   | tXX     | tYY   | 34   | tII    | Descripción breve                                                                                          |
 
 En la tabla puede verse la siguiente información sobre la contribución de cada miembro del equipo al proyecto: 
   * Commits: Commits hechos por cada miembro.
@@ -78,8 +52,10 @@ Desde el principio tomamos la decisión de integrarnos con todos los equipos pos
 * [Votación](https://github.com/decide-moltres/decide-votacion): Uso de las apis generadas por el equipo de votación y uso de su nuevo modelo y tipos de votación. El equipo de votación ha ido modificando los modelos de votación y las apis disponibles en su módulo de Django, mientras que nosotros hemos ido modificando en la aplicación Angular teniendo en cuenta dichos cambios (nuevos atributos en los modelos, nuevos tipos de votación, etc.).
 
 
-### Descripción del sistema 
+## Descripción del sistema<a name="id2"></a>
+
 En este apartado explicará el sistema desarrollado desde un punto de vista funcional y arquitectónico. Decide-Cabina-Moltres cuenta con dos proyectos, uno desarrollado en Angular y otro en Python.  Estos proyectos están fuera del proyecto en Django de Decide dado que la funcionalidad esencial de nuestro sistema es aportar una interfaz de votación al usuario diferente a la ya existente en el proyecto Decide original.
+
 #### Decide-Cabina-Angular
 Primero se detallará todo lo correspondiente con respecto al proyecto de Angular. Este proyecto se comunica mediante llamadas HTTP a la API de Decide, la cual tiene los métodos necesarios para la realización de una votación completa. Para la realización de funcionalidades en angular es necesaria la creación de modelos, componentes y servicios en TypeScript. 
 Los modelos solo contarán con su constructor y los métodos extra necesarios. En nuestro caso, solo ElGamal posee métodos extra. 
@@ -298,7 +274,7 @@ El proceso que seguirá el Bot para votar será el siguiente:
 - Hacer la interfaz responsive, para que funcione en móviles.
 
 
-### Visión global del proceso de desarrollo
+## Visión global del proceso de desarrollo<a name="id3"></a>
 
 Junto a los demás subsistemas, cabe señalar que los que han mostrado mayor interés en la visión global del proceso de desarrollo han sido principalmente para nuestra integración: autenticación y votación, aunque cabe destacar también el interés en la comunicación de visualización y censo.
 
@@ -336,7 +312,7 @@ Por último, se pone un ejemplo del protocolo de actuación llevado a cabo para 
 3. Se pasa dicha "issue" a revisión para que el resto de componentes del equipo de Cabina puedan comprobar su correcta implementación y cuando está revisado, se cierra y se mueve a "Hecho".
 4. Tras realizar la incorporación y revisión de un número determinado de issues, se realiza un "merge" a la rama principal "master". Tras esto se realizará la toda la integración continua de pruebas en Travis y el despliegue en Heroku.
 
-### Entorno de desarrollo
+## Entorno de desarrollo<a name="id4"></a>
 
 En nuestro caso, hemos de distinguir entre distintos entornos de desarrollo. En primer lugar, hablemos del entorno de desarrollo en común con toda la organización Moltres.
 
@@ -495,7 +471,7 @@ A continuación nos vamos a Telegram y buscamos el usuario *@pruebaEGC_BOT*. Pre
 
 Para trabajar de manera cómoda utilizando una consola de comandos, todos los miembros del equipo hemos decidido usar *Visual Studio Code*, ya que proporcionaba grandes facilidades para el desarrollo.
 
-### Gestión de incidencias
+## Gestión de incidencias<a name="id5"></a>
 El proceso de gestión de incidencias (issues) que hemos seguido en nuestro subsistema (cabina) puede diferenciarse en tipos, gestión de incidencias internas y gestión de incidencias externas. En cualquier caso, estas incidencias son gestionadas mediante las issues de GitHub.
 
 #### Gestión de incidencias internas
@@ -645,7 +621,7 @@ Ejemplo de issue siguiendo este patrón:
 
 [Añadir api que devuelva las votaciones de un usuario dado](https://github.com/decide-moltres/decide/issues/2)
 
-### Gestión del código fuente 
+## Gestión del código fuente<a name="id6"></a>
 La gestión del código fuente en el proyecto podríamos dividirlas en una gestión externa y una interna, debido a que los distintos grupos de cada modulo pudieron acordar de manera interna la gestión su trabajo y los grupos también tuvieron que hacer una gestión común aceptada por todos ellos para lograr integrarse.
 
 #### Gestión externa
@@ -686,7 +662,8 @@ Se pueden ver multiples ejemplos de este tipo de commits en nuestro repositorio 
 
 Nuestros proyectos fueron separados en distintos repositorios según los cambios que íbamos a realizar, debido a esto decidimos realizar esta separación para lograr una mejor gestión, ya que tienen una gran diferencia entre ellos (Python y Angular) y podría haber creado confusión a la hora de su implementación. 
 
-### Gestión de la construcción e integración continua 
+## Gestión de la construcción e integración continua<a name="id7"></a>
+
 #### Herramientas usadas:
 - Codacy
 - Travis
@@ -803,7 +780,8 @@ ESLint 6.8.0:
 - ```@typescript``` eslint: No unused vars
 - Enforce ```let``` or ```const```
 
-### Gestión de liberaciones, despliegue y entregas 
+## Gestión de liberaciones, despliegue y entregas<a name="id8"></a>
+
 #### Procesos para despliegues
 
 Para nuestro despliegue en local, usábamos un entorno virtual para los requerimientos necesarios para la ejecución y para conseguir implementar los cambios que se iban realizando en el proyecto (Esto se puede ver con más detalle en entorno de desarrollo).
@@ -1009,11 +987,10 @@ La liberación de Decide-Moltres se realizó cuando todos los módulos consiguie
 
 #### Gestión de entregas
 
-
 Las entregas no se realizaron hasta que llegó al final del Milestone 3, definido con una fecha desde el principio de la organización de los grupos en la que se desplegaría una versión con todos los cambios integrados y se entregaron el proyecto en su ultima versión junto a la propia documentación de cada módulo que se integró.
 
 
-### Conclusiones y trabajo futuro
+## Conclusiones y trabajo futuro<a name="id9"></a>
 Tras finalizar el proyecto podemos decir que ha costado mucho llevar el proyecto en conjunto con otros grupos debido a que: 
 - Nos ha faltado organizarnos de una manera más eficiente en lo que respecta a asignar plazos de entregas.
 - También ha influido al principio el desconocimiento del funcionamiento de decide y el uso tanto de nuevas tecnologías como herramientas.
