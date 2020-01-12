@@ -60,8 +60,8 @@ Se ha generado un bot de Telegram usando el lenguaje Python que permite realizar
 | [Bueno Menéndez, Rubén](https://github.com/rubbuemen)                          | 75    | 42      | YY    | 9   | II     | Descripción breve                      |
 | [de los Reyes García, José Manuel](https://github.com/JMdelosReyes)            | 80    | 31      | 15644 | 10   | 16     | Desarrollo de la aplicación en Angular (desarrollo, testing y despliegue)|
 | [Martínez Andrades, Christian](https://github.com/Christian-martinez-andrades) | 75    | 31      |  857  | 6   | 12     | Desarrollo de la aplicación en Angular (desarrollo, testing) y Telegram (desarrollo, testing y despliegue)                     |
-| [Mohamed Pérez, Abdelha](https://github.com/AbdelahMP)                         | 70    | 16      | YY    | 9   | II     | Descripción breve                      |
-| **TOTAL**                                                                      | tHH   | tXX     | tYY   | 34  | tII    | Descripción breve                      |
+| [Mohamed Pérez, Abdelha](https://github.com/AbdelahMP)                         | 70    | 16      | 496    | 9   | 13     | Descripción breve                      |
+| **TOTAL**                                                                      | 300   | tXX     | tYY   | 34  | tII    | Descripción breve                      |
 
 En la tabla puede verse la siguiente información sobre la contribución de cada miembro del equipo al proyecto: 
   * Commits: Commits hechos por cada miembro.
@@ -645,10 +645,46 @@ Ejemplo de issue siguiendo este patrón:
 
 [Añadir api que devuelva las votaciones de un usuario dado](https://github.com/decide-moltres/decide/issues/2)
 
-### Gestión del código fuente (1.500 palabras aproximadamente)
-se explicarán los procesos, técnicas y herramientas para la gestión del código del proyecto. Evite poner información de las herramientas en sí que se pueda encontrar en fuentes bibliográficas o internet. Si es del caso haga referencia a ellas. Céntrese en los aspectos particulares de su proyecto en concreto: 
-* Guía de cómo y cuándo hacer _commits_: dé enlaces concretos a ejemplos que se puedan ver en su repositorio de cómo ha seguido esas guías. 
-* _Usage model_ del repositorio: ¿cómo se gestiona el repositorio tanto del proyecto general como de su subproyecto?
+### Gestión del código fuente 
+La gestión del código fuente en el proyecto podríamos dividirlas en una gestión externa y una interna, debido a que los distintos grupos de cada modulo pudieron acordar de manera interna la gestión su trabajo y los grupos también tuvieron que hacer una gestión común aceptada por todos ellos para lograr integrarse.
+
+#### Gestión externa
+
+En la gestión externa, tras un consenso del grupo de completo, decidimos crear una organización del proyecto en Github (https://github.com/decide-moltres) con todos los participantes divididos en equipos correspondientes a cada uno de los módulos en los que estaban asignados (https://github.com/orgs/decide-moltres/teams) para centralizar y tener un mayor control común por parte de todos los participantes a los avances que se realizaban en los distintos módulos .
+
+Para la gestión del código, para la integración de los proyectos creamos un repositorio común con el proyecto inicial de Decide el cual gestionamos basándonos en git-flow , ya que íbamos a ir integrando los cambios que se realizasen en cada uno de los módulos distintos, para seguir el modelo de git-flow se creo una Branch llamada “develop” , la cual tendría una versión del proyecto desde la que trabajar e ir integrando los cambios que se iban realizando por parte de los distintos módulos e ir probando estos cambios sin que afectase a la rama master . Respecto a la rama master, acordamos que en ella no hubiese versiones con algún tipo de problema/fallo en el código, debido a esto se llego a estipular que no se modificase sin la revisión conjunta de los coordinadores de los distintos grupos.
+
+En la rama develop, se concreto entre los grupos que para integrar las modificaciones por parte de los distintos grupos se necesitaba realizar un “pull request”, el cual necesitaba ser aprobado por mínimo 2 representantes de grupos que no perteneciesen al grupo que solicitaba la modificación para evitar que no se creasen conflictos tras una posible subida inmediata sin consulta. Para los commits que se realizaban no se estipuló ninguna plantilla en sí, se decidió simplemente que estos fueran redactados en Inglés de manera que fueran claros y concisos respecto a las partes que se modificaban y a lo que pudiese afectar respecto a otros módulos.
+Para la gestión de tareas de toda la organización, seguimos una plantilla de issues para los distintos tipos disponibles, que eran: Feature request y Bug report.
+
+Luego para cada grupo realizamos repositorios para que realicen el trabajo de manera interna y se consiga gestionar cada módulo de manera independiente.  
+
+#### Gestión interna
+
+En nuestro grupo, para conseguir una gestión de código eficiente en los cambios realizados seguimos unas bases que estipulamos internamente los componentes del grupo.
+
+Para nuestros proyectos aplicamos también lo usado por la organización, creando una Branch “develop” para realizar los commits de manera más seguida y tras consenso hacíamos merge a la rama master respectiva del proyecto.
+
+Las tareas fueron realizadas sin un formato concreto pero para mejorar su entendimiento para los respectivos asignados del grupo intentamos detallar explicaciones en las que fueran más extensas o complicadas, añadiendo en ellas tags creadas por nosotros para diferenciarlas según prioridad, proyecto al que pertenece e issue asociada para referenciarlas en los commits que la involucrasen.
+
+Para los commits, íbamos realizando estos según identificábamos que daban un avance para el proyecto, que no crease conflictos para que los demás compañeros y resolviesen parcialmente/completamente la tarea que tuviese asociada. 
+
+Nuestros commits internos siguieron el formato de esta plantilla creada:
+
+```
+<Título del commit> (type)
+<Descripción del commit>
+[#issue]
+```
+La plantilla estaba divida en las siguientes partes:
+-	Título del commit
+-	Tipo de commit(debía ser elegido entre los siguientes: feat/fix/refactor/test/docs/config)
+-	Descripción del commit(cambios que se realizaban)
+-	Referencia de la issue  a la que afecta ese commit
+
+Se pueden ver multiples ejemplos de este tipo de commits en nuestro repositorio (https://github.com/decide-moltres/decide-cabina-angular/commits/master).
+
+Nuestros proyectos fueron separados en distintos repositorios según los cambios que íbamos a realizar, debido a esto decidimos realizar esta separación para lograr una mejor gestión, ya que tienen una gran diferencia entre ellos (Python y Angular) y podría haber creado confusión a la hora de su implementación. 
 
 ### Gestión de la construcción e integración continua 
 #### Herramientas usadas:
@@ -767,12 +803,215 @@ ESLint 6.8.0:
 - ```@typescript``` eslint: No unused vars
 - Enforce ```let``` or ```const```
 
-### Gestión de liberaciones, despliegue y entregas (1.500 palabras aproximadamente)
-Se explicarán los procesos, técnicas y herramientas para la gestión de las liberaciones, despliegue y entregas del proyecto. Evite poner información de las herramientas en sí que se pueda encontrar en fuentes bibliográficas o internet. Si es del caso haga referencia a ellas. Céntrese en los aspectos particulares de su proyecto en concreto: 
-* Proceso definido para las liberaciones con un apartado explícito de cómo ha elegido la licencia de software para su proyecto
-* Proceso definido para el despliegue
-* Proceso definido para las entregas
-* Política de nombrado e identificación de los entregables
+### Gestión de liberaciones, despliegue y entregas 
+#### Procesos para despliegues
+
+Para nuestro despliegue en local, usábamos un entorno virtual para los requerimientos necesarios para la ejecución y para conseguir implementar los cambios que se iban realizando en el proyecto (Esto se puede ver con más detalle en entorno de desarrollo).
+
+Para los despliegues en remoto de nuestro grupo, se realizaron en la plataforma heroku, en la que para conseguir su despliegue correctamente se necesitaron algunas modificaciones en las configuraciones de los distintos proyectos que realizamos.
+
+#### Decide-Cabina-Angular
+
+El despliegue esta explicado en el apartado (Gestión de la construcción e integración continua) y para conseguir despliegue en heroku con las pruebas necesarias se modificaron los siguientes archivos en el proyecto.
+```travis.yml```
+
+```
+dist: trusty
+sudo: required
+language: node_js
+node_js:
+- '12'
+branches:
+  only:
+  - master
+addons:
+  apt:
+    sources:
+    - google-chrome
+    packages:
+    - google-chrome-stable
+before_script:
+- npm install -g @angular/cli
+script:
+- npm install
+- npm run test -- --watch=false --no-progress --browsers=ChromeHeadlessNoSandbox --code-coverage
+- npm run build
+after_success:
+   - npm run codacy
+deploy:
+  provider: heroku
+  app: decide-angular
+  strategy: git
+  api_key:
+    secure: jw0gR6wPAwVA4nsQZBB+9UwNDlirP/fUiTGbr3FzBIkqk02+RhFFoyniexdj0+MQ9y4FKG5JmMzVMrsEKnknnzdkSKQLq3pzWZZt5d1ZnLbOr15AMZcfvWoJH496jQCSL5i0eSPlNdHhIf5ZvPWZ6ERLfayA4hCdL5Ti0qsEjpMv+gv5I5EWmAjLJhOyRyCRhMtuF3EV9AWayiUY4wFVAXb/uvfJEho5VyJg9WPfwXBiNyLkuXiEWvtSZwv2oYKV5p2jUx21SNxYIqDf/NEpl3WHYRihadSw+MLJvE2kGe6gUVhhG1UGD5OZEvUAbyn+nmmTt7ep1XDsjgLD4IHIo2pIjyCCRUXe3HX9IICbgxiph8GtrVCmJih+fCFd0dU0YJk1jW8dzsP4cwr+LwdswuI7A8YfnTnW57JxbxVgYc82zHhWCCkVvqyXDGxSICqnOcyB0uJ3oC7XMH8/lKtLqMVxBtM22jwfnfcmKfmaQTs5gv2CAzRW43Kr64JrD0FoKvnKTZo2jo4pXpRgNtbMtonuyR5WuRbsaQYLPkRS4YjYa1IiYdD5YDQSPHXYC2rS71Nb17i+urkFpWKTaPYZDmYsp9mWXMIdvepzDOd1j/l9HHYOPufF9bN6izkqYRwqi9GxqvdRK2X17GbvOpvB7zweRVcbUVOOiOXSZhnRtow=
+```
+
+En el que se configuró con la key generada por heroku y los comandos que se deben de ejecutar cuando se iniciase el servidor creado con el siguiente archivo.
+
+```server.js```
+
+```
+//Install express server
+const express = require('express');
+const path = require('path');
+
+const app = express();
+
+// Serve only the static files form the dist directory
+app.use(express.static(__dirname + '/dist/decide-cabina-angular'));
+
+app.get('/*', function (req, res) {
+
+  res.sendFile(path.join(__dirname + '/dist/decide-cabina-angular/index.html'));
+});
+
+// Start the app by listening on the default Heroku port
+app.listen(process.env.PORT || 8080);
+```
+Se modificaron las siguientes versiones de dependencias en el siguiente archivo para poder ser compatibles.
+
+```package.json```
+
+```
+  "version": "0.0.0",
+  "scripts": {
+    "ng": "ng",
+    "start": "ng serve",
+    "start": "node server.js",
+    "build": "ng build",
+    "test": "ng test",
+    "lint": "ng lint",
+    "e2e": "ng e2e"
+    "e2e": "ng e2e",
+    "postinstall": "ng build --aot --prod"
+  },
+  "private": true,
+  "dependencies": {
+    "@angular/animations": "~8.2.11",
+    "@angular/cli": "~8.3.12",
+    "@angular/common": "~8.2.11",
+    "@angular/compiler": "~8.2.11",
+    "@angular/compiler-cli": "~8.2.11",
+    "@angular/core": "~8.2.11",
+    "@angular/forms": "~8.2.11",
+    "@angular/platform-browser": "~8.2.11",
+    "@angular/platform-browser-dynamic": "~8.2.11",
+    "@angular/router": "~8.2.11",
+    "bootstrap": "^4.4.1",
+    "express": "^4.17.1",
+    "path": "^0.12.7",
+    "rxjs": "~6.4.0",
+    "serialize-javascript": "^2.1.2",
+    "tslib": "^1.10.0",
+    "typescript": "~3.5.3",
+    "zone.js": "~0.9.1"
+  },
+  "devDependencies": {
+@ -45,5 +51,9 @@
+    "ts-node": "~7.0.0",
+    "tslint": "~5.15.0",
+    "typescript": "~3.5.3"
+  },
+  "engines": {
+    "node": "v12.12.0",
+    "npm": "6.11.3"
+  }
+}
+
+  "version": "0.0.0",
+  "scripts": {
+    "ng": "ng",
+    "start": "ng serve",
+    "start": "node server.js",
+    "build": "ng build",
+    "test": "ng test",
+    "lint": "ng lint",
+    "e2e": "ng e2e"
+    "e2e": "ng e2e",
+    "postinstall": "ng build --aot --prod"
+  },
+  "private": true,
+  "dependencies": {
+    "@angular/animations": "~8.2.11",
+    "@angular/cli": "~8.3.12",
+    "@angular/common": "~8.2.11",
+    "@angular/compiler": "~8.2.11",
+    "@angular/compiler-cli": "~8.2.11",
+    "@angular/core": "~8.2.11",
+    "@angular/forms": "~8.2.11",
+    "@angular/platform-browser": "~8.2.11",
+    "@angular/platform-browser-dynamic": "~8.2.11",
+    "@angular/router": "~8.2.11",
+    "bootstrap": "^4.4.1",
+    "express": "^4.17.1",
+    "path": "^0.12.7",
+    "rxjs": "~6.4.0",
+    "serialize-javascript": "^2.1.2",
+    "tslib": "^1.10.0",
+    "typescript": "~3.5.3",
+    "zone.js": "~0.9.1"
+  },
+  "devDependencies": {
+@ -45,5 +51,9 @@
+    "ts-node": "~7.0.0",
+    "tslint": "~5.15.0",
+    "typescript": "~3.5.3"
+  },
+  "engines": {
+    "node": "v12.12.0",
+    "npm": "6.11.3"
+  }
+}
+```
+
+#### Decide-Cabina-Telegram
+
+El despliegue esta explicado en el apartado (Gestión de la construcción e integración continua) y para conseguir despliegue en heroku con las pruebas necesarias se modificaron los siguientes archivos en el proyecto.
+
+```travis.yml```
+
+```
+language: python
+python:
+- '3.7.4'
+install:
+- pip install -r requirements.txt
+script:
+- cd tests
+- python -m unittest
+- cd ..
+deploy:
+  provider: heroku
+  api_key:
+    secure: NprcXs8+mdS1bl2u3f1BBKn7ifEgnEpXSBd+crFQB4V4bvuNHPSf9RhzVHbKZMEFxXxTzGst5R332TiYRhnF24OAz23ATMSYZGy35PRPzrhzDFO9LNQ1mN8oAmwDWRijWl+FRgu3cj5lVz7gcPI9gmUI/GWlkv7iJLU+7t8gAX8fZEAotqPawrV1f6MzpUQ7pt9z4EwNynLQJNldGe9pax+Mjge+1+T63knqYxDCuCfLiCVnvr++iGmRTbncFmGylgzV4NFmzjF2ZxXis4pDMVX/Zc/T/LYYQyUT937OSYwDnWcMK+LaDCyGqAe7wGblLjqxG0DzdI511t3w9VNlPVO57dmZ8tM/ZsfQXu9Pk2weAhVkA+L16L2f52dC91eK6ucirVe2Rp65zEpuvZDnCAmLIQGBDjcyPzQl57IWYCWszb1Tnb+wA0ow+OrX7OdiK/H/U+xtKDI4fl/9GpP8R+2R7FEqAF5eKqLBaIbZNKrjMUiVzfx1fZLEsaHufkGtaSjIVUrE3MB0ZndKIv07ZA2SkHZ/MQSYhZDJrdTJZeVbKfcELkupA7ihjdXWopj0fArvLu4OAcjHmUJy+rC4H7pRC+R1WBF2HRlB4rQCnDuMlT2FpPPNGbfKcNm3gCgZf5SLIKGueKq1speagrEVgW1Tph66uIzkVU1g6yHAisg=
+  app: decide-cabina-telegram
+  ```
+
+````config.py```
+
+```
+API_DECIDE = 'http://localhost:8000/'
+BOT_TOKEN = '1061457099:AAEGl9QPI9tZtokcj_WOXk1J20sI_EIOgYk'
+
+
+#=======HEROKU============
+WEBHOOK = True
+
+IP = '0.0.0.0'
+PORT = '8443'
+BOT_URL = 'https://api.telegram.org/bot1061457099:AAEGl9QPI9tZtokcj_WOXk1J20sI_EIOgYk'
+HEROKU_APP_NAME = 'decide-cabina-telegram'
+```
+
+#### Gestión de liberaciones
+
+La liberación de Decide-Moltres se realizó cuando todos los módulos consiguieron integrar sus modificaciones en el proyecto común y tras sus confirmaciones, se desplegaría en heroku.
+
+#### Gestión de entregas
+
+
+Las entregas no se realizaron hasta que llegó al final del Milestone 3, definido con una fecha desde el principio de la organización de los grupos en la que se desplegaría una versión con todos los cambios integrados y se entregaron el proyecto en su ultima versión junto a la propia documentación de cada módulo que se integró.
+
 
 ### Conclusiones y trabajo futuro
 Tras finalizar el proyecto podemos decir que ha costado mucho llevar el proyecto en conjunto con otros grupos debido a que: 
